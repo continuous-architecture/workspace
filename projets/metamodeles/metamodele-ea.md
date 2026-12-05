@@ -16,7 +16,7 @@ Ce texte est indépendant de tout outil et de toute notation. Il sert de base de
 
 - [x] Rédiger une première proposition, indépendante de tout outil (ce document)
 - [ ] Relire la proposition en groupe et noter les désaccords dans les [questions ouvertes](#questions-ouvertes)
-- [ ] Confronter les concepts aux [pratiques de la communauté](https://github.com/continuous-architecture/toolkit/tree/main/content/french/practices)
+- [ ] Confronter les concepts aux [pratiques de la communauté](https://github.com/continuous-architecture/toolkit/tree/main/content/french/practices) (une [proposition d'intégration](integration-pratiques.md) est à relire en groupe)
 - [ ] Choisir les cas d'usage que le métamodèle doit servir (À confirmer)
 - [ ] Éprouver le métamodèle sur une ou plusieurs études de cas (À confirmer)
 - [ ] Décider de la forme de l'ontologie, si le groupe en veut une (voir [Vers une ontologie](#vers-une-ontologie))
@@ -829,5 +829,5 @@ Questions encore ouvertes :
 8. **Où l'application d'un pattern est-elle indiquée ?** Un pattern `éprouvé` a besoin d'au moins un élément qui l'applique. Indiquée ici, c'est une liste de plus à tenir à jour de l'extérieur des modèles. Indiquée sur l'élément, dans le modèle détaillé, ce serait la première référence structurée d'un modèle de contexte borné vers cette couche, le genre de référence que l'on a évité pour les sous-domaines. Une troisième voie garde l'indication à côté de l'élément mais hors de la notation, sous forme d'une étiquette en commentaire qui nomme le pattern : la relation « appliqué par » se déduit alors des étiquettes, et la fonction de fitness du pattern vérifie chaque déclaration au lieu de la croire sur parole.
 9. **Attributs déclarés sur des concepts que cette couche n'héberge pas.** La convention exige qu'un attribut lu par une règle soit déclaré sur son concept. Pour les concepts décrits dans les modèles détaillés, faut-il ajouter l'attribut à leur métamodèle, ou cette couche peut-elle déclarer des attributs sur des concepts qu'elle ne fait que référencer ?
 10. **Cas d'usage.** Quels cas d'usage le métamodèle doit-il servir en priorité (cartographie, gouvernance, trajectoire de transformation, conformité réglementaire, outillage par des agents IA…) ? (À confirmer par le groupe.)
-11. **Lien avec les pratiques de la communauté.** Quels concepts manquent pour décrire les [pratiques de Continuous Architecture](https://github.com/continuous-architecture/toolkit/tree/main/content/french/practices), et lesquels sont en trop ? (À confirmer par le groupe.)
+11. **Lien avec les pratiques de la communauté.** Quels concepts manquent pour décrire les [pratiques de Continuous Architecture](https://github.com/continuous-architecture/toolkit/tree/main/content/french/practices), et lesquels sont en trop ? Une première lecture des fiches est proposée dans [integration-pratiques.md](integration-pratiques.md). (À confirmer par le groupe.)
 12. **Vocabulaire.** Faut-il garder certains termes anglais consacrés (*bounded context*, *fitness function*, *pattern*, anneaux du radar, types d'équipes de Team Topologies) ou tout traduire ?
