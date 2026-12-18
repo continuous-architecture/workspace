@@ -1,6 +1,8 @@
 # Pratiques de Continuous Architecture et métamodèle EA : proposition d'intégration
 
-> **Statut : brouillon de travail.** Ce document est une proposition soumise au groupe de travail. Il n'engage ni le groupe ni la communauté : aucune décision n'a été prise sur son contenu, et le [métamodèle](metamodele-ea.md) n'a pas été modifié sur le fond.
+> **Statut : brouillon de travail.** Ce document est une proposition soumise au groupe de travail. Il n'engage ni le groupe ni la communauté : aucune décision n'a été prise sur son contenu, et le [métamodèle](metamodele-ea.md) n'a pas été modifié sur le fond au moment de sa rédaction.
+>
+> **Suite donnée.** Une sélection de cette proposition a été reportée dans le brouillon du [métamodèle](metamodele-ea.md) : cinq des neuf concepts (Produit, Version, Enabler, Caractéristique d'architecture, Interaction) et les retouches des concepts Décision, Fonction de fitness, Pratique et Équipe. Segment, Job, Proposition de valeur et Risque restent proposés ici. Ce report est un choix du rédacteur, pas une décision du groupe. Le reste du document décrit le métamodèle tel qu'il était avant, avec vingt-sept concepts et trente-cinq contrôles.
 
 ## Objectif
 
@@ -56,7 +58,7 @@ Les lectures ci-dessous sont celles d'un seul relecteur. Le groupe y trouvera sa
 
 **Une bonne partie est déjà là.** Les décisions, le radar, les types d'équipes, les plateaux, les dérogations et le registre de la dette couvrent l'essentiel de quatre pratiques. La proposition ajoute peu à la gouvernance et à la transformation.
 
-Une surprise en sens inverse : aucune des sept pratiques ne produit de schéma, de lignage, de nœud ou de ressource. Les paquetages Données et Déploiement ne sont touchés que de loin, par la vérification de conformité du Scoping 360. Cela ne les rend pas superflus, mais le groupe peut y voir soit un trou dans les pratiques du toolkit, soit des candidats à l'allègement (voir la [question 8](#questions-pour-le-groupe)).
+Une surprise en sens inverse : aucune des sept pratiques ne produit de schéma ni de lignage. Le paquetage Données n'est touché que de loin, par la vérification de conformité du Scoping 360. Cela ne le rend pas superflu, mais le groupe peut y voir soit un trou dans les pratiques du toolkit, soit un candidat à l'allègement (voir la [question 8](#questions-pour-le-groupe)).
 
 ## Lecture pratique par pratique
 
@@ -171,7 +173,7 @@ La colonne « Rôle » dit si la pratique part du concept (entrée), le manipule
 
 ## Proposition
 
-Le métamodèle passerait de trente à trente-neuf concepts et de huit à neuf paquetages. Les neuf concepts sont classés par priorité, pour que le groupe puisse en retenir une partie seulement.
+Le métamodèle passerait de vingt-sept à trente-six concepts et de sept à huit paquetages. Les neuf concepts sont classés par priorité, pour que le groupe puisse en retenir une partie seulement.
 
 | Priorité | Concept | Paquetage | Pratiques qui le produisent |
 |---|---|---|---|
@@ -516,7 +518,7 @@ La chaîne se lit de bout en bout. Un particulier attend une réponse rapide. Le
 
 Si le groupe retenait tout :
 
-- le tableau des paquetages gagnerait une ligne, et le total passerait à trente-neuf concepts ;
+- le tableau des paquetages gagnerait une ligne, et le total passerait à trente-six concepts ;
 - les conventions mentionneraient une troisième portée ;
 - la liste des éléments sur lesquels une [responsabilité](metamodele-ea.md#responsabilité) peut porter s'allongerait du produit, de la caractéristique d'architecture et du risque ;
 - les sections Décision, Fonction de fitness, Pratique, Équipe, Chaîne de valeur et Jalon seraient retouchées ;
@@ -532,6 +534,6 @@ Si le groupe retenait tout :
 5. **Le risque.** Concept, ou texte dans le contexte d'une décision ? Le tableau ROAM du Scoping 360 plaide pour le concept. La taille du métamodèle plaide contre.
 6. **Flux de valeur et chaîne de valeur.** Le glossaire du toolkit définit le flux de valeur comme toutes les étapes nécessaires à la réalisation d'un produit, qu'elles créent ou non de la valeur. Le métamodèle définit la chaîne de valeur comme une suite de capacités. Team Topologies aligne les équipes sur le premier. Parle-t-on de la même chose ?
 7. **L'enabler et la frontière avec la gestion de projet.** La règle proposée (un enabler doit toucher un élément du modèle) suffit-elle à tenir cette frontière ?
-8. **Les concepts que les pratiques ne touchent pas.** Aucune pratique ne produit de schéma, de lignage, de nœud ou de ressource. Faut-il alléger les paquetages Données et Déploiement, ou proposer au toolkit les pratiques qui manquent ?
+8. **Les concepts que les pratiques ne touchent pas.** Aucune pratique ne produit de schéma ni de lignage. Faut-il alléger le paquetage Données, ou proposer au toolkit les pratiques qui manquent ?
 9. **Vocabulaire.** *Job*, *enabler*, *spike* et *MVP* sont gardés en anglais, comme dans les fiches. Cette question rejoint la question 12 du métamodèle.
 10. **La fiche Job-to-be-Done est en brouillon.** Faut-il attendre sa publication avant d'en tirer des concepts ?

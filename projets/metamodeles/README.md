@@ -15,7 +15,7 @@ Ce groupe veut produire ce métamodèle à partir des [pratiques de la communaut
 
 ## Une première proposition de métamodèle
 
-Pour lancer les discussions, voici un **brouillon** : huit paquetages et trente concepts. Il n'engage pas le groupe, tout est à relire et à discuter. Le texte complet est dans [metamodele-ea.md](metamodele-ea.md).
+Pour lancer les discussions, voici un **brouillon** : huit paquetages et trente-trois concepts. Il n'engage pas le groupe, tout est à relire et à discuter. Le texte complet est dans [metamodele-ea.md](metamodele-ea.md).
 
 [![Métamodèle d'architecture d'entreprise : brouillon](metamodele-ea.svg)](metamodele-ea.md)
 
@@ -28,6 +28,7 @@ Pour lancer les discussions, voici un **brouillon** : huit paquetages et trente 
       <a href="metamodele-ea.md#principe">Principe</a> ·
       <a href="metamodele-ea.md#règle">Règle</a> ·
       <a href="metamodele-ea.md#fonction-de-fitness">Fonction de fitness</a> ·
+      <a href="metamodele-ea.md#caractéristique-darchitecture">Caractéristique d'architecture</a> ·
       <a href="metamodele-ea.md#décision">Décision</a><br>
       <a href="metamodele-ea.md#pratique">Pratique</a> ·
       <a href="metamodele-ea.md#pattern">Pattern</a> ·
@@ -37,7 +38,8 @@ Pour lancer les discussions, voici un **brouillon** : huit paquetages et trente 
   </tr>
   <tr>
     <td valign="top">
-      <a href="metamodele-ea.md#entreprise"><b>Entreprise</b></a> (racine)<br><br>
+      <a href="metamodele-ea.md#entreprise"><b>Entreprise</b></a> (racine)<br>
+      <a href="metamodele-ea.md#vue"><b>Vue</b></a> (hors paquetage)<br><br>
       <b><a href="metamodele-ea.md#paquetage-stratégie">STRATÉGIE</a></b> · pourquoi<br>
       <a href="metamodele-ea.md#chaîne-de-valeur">Chaîne de valeur</a><br>
       <a href="metamodele-ea.md#capacité">Capacité</a><br>
@@ -45,7 +47,8 @@ Pour lancer les discussions, voici un **brouillon** : huit paquetages et trente 
       <a href="metamodele-ea.md#indicateur">Indicateur</a><br><br>
       <b><a href="metamodele-ea.md#paquetage-organisation">ORGANISATION</a></b> · qui<br>
       <a href="metamodele-ea.md#équipe">Équipe</a><br>
-      <a href="metamodele-ea.md#responsabilité">Responsabilité</a>
+      <a href="metamodele-ea.md#responsabilité">Responsabilité</a><br>
+      <a href="metamodele-ea.md#interaction">Interaction</a>
     </td>
     <td valign="top">
       <b><a href="metamodele-ea.md#paquetage-domaine">DOMAINE</a></b> · ce que sait le métier<br>
@@ -63,10 +66,9 @@ Pour lancer les discussions, voici un **brouillon** : huit paquetages et trente 
       <a href="metamodele-ea.md#lignage">Lignage</a>
     </td>
     <td valign="top">
-      <b><a href="metamodele-ea.md#paquetage-déploiement">DÉPLOIEMENT</a></b> · où ça tourne<br>
-      <a href="metamodele-ea.md#environnement">Environnement</a><br>
-      <a href="metamodele-ea.md#nœud">Nœud</a><br>
-      <a href="metamodele-ea.md#ressource">Ressource</a>
+      <b><a href="metamodele-ea.md#paquetage-produit">PRODUIT</a></b> · ce qui est livré<br>
+      <a href="metamodele-ea.md#produit">Produit</a><br>
+      <a href="metamodele-ea.md#version">Version</a>
     </td>
   </tr>
   <tr>
@@ -75,12 +77,13 @@ Pour lancer les discussions, voici un **brouillon** : huit paquetages et trente 
       <a href="metamodele-ea.md#plateau">Plateau</a> ·
       <a href="metamodele-ea.md#écart">Écart</a> ·
       <a href="metamodele-ea.md#initiative">Initiative</a> ·
-      <a href="metamodele-ea.md#jalon">Jalon</a>
+      <a href="metamodele-ea.md#jalon">Jalon</a> ·
+      <a href="metamodele-ea.md#enabler">Enabler</a>
     </td>
   </tr>
 </table>
 
-Pour aller plus loin dans le document : [ce que le métamodèle n'est pas](metamodele-ea.md#ce-que-ce-métamodèle-nest-pas), [les contrôles qu'il rend possibles](metamodele-ea.md#contrôles-rendus-possibles), [la correspondance avec ArchiMate](metamodele-ea.md#correspondance-avec-archimate), [un exemple complet](metamodele-ea.md#exemple--lendwell-un-prêteur-fictif), [la piste d'une ontologie](metamodele-ea.md#vers-une-ontologie) et [les questions ouvertes](metamodele-ea.md#questions-ouvertes).
+Pour aller plus loin dans le document : [ce que le métamodèle n'est pas](metamodele-ea.md#ce-que-ce-métamodèle-nest-pas), [les vues qu'il sait calculer](metamodele-ea.md#vue), [les contrôles qu'il rend possibles](metamodele-ea.md#contrôles-rendus-possibles), [la correspondance avec ArchiMate](metamodele-ea.md#correspondance-avec-archimate), [un exemple complet](metamodele-ea.md#exemple--lendwell-un-prêteur-fictif), [la piste d'une ontologie](metamodele-ea.md#vers-une-ontologie) et [les questions ouvertes](metamodele-ea.md#questions-ouvertes).
 
 ## Objectif
 
