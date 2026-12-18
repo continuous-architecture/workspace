@@ -23,11 +23,11 @@ Ce texte est indépendant de tout outil et de toute notation. Il sert de base de
 
 ## Pourquoi un métamodèle à l'échelle de l'entreprise ?
 
-Les modèles qu'utilisent les équipes décrivent chacun une chose en profondeur : un domaine métier, un système, ses données, son déploiement. Ils travaillent à l'échelle d'un **contexte borné** (*bounded context*) : un modèle, un langage, une équipe. Une cartographie applicative va un cran plus haut : elle montre les systèmes de l'organisation, ce dont chacun est la référence et qui dépend de qui. Mais elle ne dit rien de la raison d'être de ces systèmes ni de qui en répond.
+Les modèles qu'utilisent les équipes décrivent chacun une chose en profondeur : un domaine métier, un système, ses données. Ils travaillent à l'échelle d'un **contexte borné** (*bounded context*) : un modèle, un langage, une équipe. Une cartographie applicative va un cran plus haut : elle montre les systèmes de l'organisation, ce dont chacun est la référence et qui dépend de qui. Mais elle ne dit rien de la raison d'être de ces systèmes ni de qui en répond.
 
 Aucun de ces modèles ne répond aux questions qui n'apparaissent que lorsqu'il y en a beaucoup. Quelle capacité ce contexte sert-il ? Quelle équipe en est propriétaire ? A-t-il le droit d'appeler cet autre système de manière synchrone ? Qu'est-ce qui le remplace l'an prochain ?
 
-Ce métamodèle ajoute cette **portée entreprise**. Il le fait en **enveloppant** les modèles existants au lieu de les décrire une seconde fois. Il définit huit paquetages :
+Ce métamodèle ajoute cette **portée entreprise**. Il le fait en **enveloppant** les modèles existants au lieu de les décrire une seconde fois. Il définit sept paquetages :
 
 | Paquetage | Portée | Répond à | Concepts | Décrit par |
 |---|---|---|---|---|
@@ -36,21 +36,20 @@ Ce métamodèle ajoute cette **portée entreprise**. Il le fait en **enveloppant
 | [Domaine](#paquetage-domaine) | contexte borné | ce que sait le métier | Sous-domaine, Contexte borné, Agrégat | le modèle de domaine (DDD) |
 | [Système](#paquetage-système) | contexte borné | ce qui tourne | Système, Conteneur, API | la cartographie applicative et le modèle d'architecture (type C4) |
 | [Données](#paquetage-données) | contexte borné | ce qui est stocké et où cela circule | Schéma, Lignage | le modèle de données |
-| [Déploiement](#paquetage-déploiement) | contexte borné | où cela tourne | Environnement, Nœud, Ressource | le modèle de déploiement |
 | [Gouvernance](#paquetage-gouvernance) | entreprise, transverse | ce qui doit être vrai, et comment s'y conformer | Principe, Règle, Fonction de fitness, Pattern, Décision, Dérogation, Technologie, Pratique | ce métamodèle |
 | [Transformation](#paquetage-transformation) | entreprise, transverse | ce qui change, et quand | Plateau, Écart, Initiative, Jalon | ce métamodèle |
 
-Stratégie, Organisation, Domaine, Système, Données et Déploiement forment une chaîne. La stratégie et l'organisation donnent à un contexte borné sa raison d'être et son propriétaire. Le domaine est réalisé par des systèmes et des données, et les deux sont déployés. Gouvernance et Transformation sont **transverses** : une règle peut contraindre un élément de n'importe quel paquetage, et un plateau peut contenir des éléments de tous les paquetages. Avec la racine [Entreprise](#entreprise), les huit paquetages comptent trente concepts.
+Stratégie, Organisation, Domaine, Système et Données forment une chaîne. La stratégie et l'organisation donnent à un contexte borné sa raison d'être et son propriétaire. Le domaine est réalisé par des systèmes et des données. Gouvernance et Transformation sont **transverses** : une règle peut contraindre un élément de n'importe quel paquetage, et un plateau peut contenir des éléments de tous les paquetages. Avec la racine [Entreprise](#entreprise), les sept paquetages comptent vingt-sept concepts.
 
 La proposition emprunte à ArchiMate (objectif, principe, capacité, chaîne de valeur, plateau, écart), à Team Topologies (types d'équipes), à l'architecture évolutive (fonctions de fitness), aux *Architecture Decision Records*, au *Technology Radar* de Thoughtworks (ses quatre anneaux) et au livre de Tanusree McCabe, *Fundamentals of Enterprise Architecture* (patterns et standards technologiques, anatomie d'une décision, indicateurs). Elle est volontairement plus petite que chacune de ces sources (voir [Correspondance avec ArchiMate](#correspondance-avec-archimate)).
 
 ## Ce que ce métamodèle n'est pas
 
-- **Pas une seconde description** du domaine, des systèmes ou des données. Les quatre paquetages de portée contexte borné nomment des concepts qui vivent dans les modèles détaillés des équipes. Ils n'ajoutent que ce qui se voit d'en haut : la capacité servie par un élément, qui en est propriétaire et qui le finance, la sensibilité de ses données, les règles qui le contraignent et les plateaux où il existe. Un modèle d'entreprise qui recopie les champs d'un agrégat, ou qui liste un système absent de la cartographie applicative, est faux par construction.
+- **Pas une seconde description** du domaine, des systèmes ou des données. Les trois paquetages de portée contexte borné nomment des concepts qui vivent dans les modèles détaillés des équipes. Ils n'ajoutent que ce qui se voit d'en haut : la capacité servie par un élément, qui en est propriétaire et qui le finance, la sensibilité de ses données, les règles qui le contraignent et les plateaux où il existe. Un modèle d'entreprise qui recopie les champs d'un agrégat, ou qui liste un système absent de la cartographie applicative, est faux par construction.
 - **Pas ArchiMate.** Il n'y a pas de couche processus métier (une chaîne de valeur est une liste ordonnée de capacités, pas un processus), pas de vocabulaire acteur/rôle/collaboration et pas d'algèbre générique de relations (*serving*, *triggering*, *flow*, *access*…). Chaque relation porte un nom et un seul sens.
 - **Pas un outil de gestion de portefeuille ou de projet.** Une initiative porte ce qui explique un changement d'architecture (les écarts qu'elle comble, les objectifs qu'elle sert, ses jalons), pas les budgets, les effectifs ou le découpage en tâches.
 - **Pas un organigramme.** Les équipes apparaissent comme propriétaires d'éléments. Les liens hiérarchiques, les effectifs et les personnes sont hors du périmètre.
-- **Pas une CMDB.** Le déploiement enregistre les faits de placement et de localisation dont les règles d'architecture ont besoin. Il n'inventorie pas chaque instance en fonctionnement.
+- **Pas une CMDB, ni un modèle de déploiement.** Les environnements, les nœuds et les ressources provisionnées sont hors du périmètre. Ils restent dans les modèles de déploiement et les outils des équipes.
 
 ## Conventions
 
@@ -221,7 +220,7 @@ Contraintes :
 
 Relations :
 - 1..1 « détenue par » une équipe
-- 1..1 « porte sur » un élément (objectif stratégique, capacité, chaîne de valeur, indicateur, sous-domaine, contexte borné, système, conteneur, API, schéma, ressource, principe, règle, fonction de fitness, pattern, décision, technologie, pratique, initiative)
+- 1..1 « porte sur » un élément (objectif stratégique, capacité, chaîne de valeur, indicateur, sous-domaine, contexte borné, système, conteneur, API, schéma, principe, règle, fonction de fitness, pattern, décision, technologie, pratique, initiative)
 
 ---
 
@@ -279,8 +278,7 @@ Un système réalise des contextes bornés, des capacités techniques, ou les de
 
 **Système de référence, à deux niveaux de grain.** La cartographie applicative le dit par système : un système est la référence (*source of truth*) des principales entités et des principaux agrégats qu'il maîtrise. L'[agrégat](#agrégat) le dit par schéma : un agrégat est persisté sous la forme de certains schémas. Les deux concordent : un schéma qui persiste un agrégat d'un contexte réalisé par le système persiste un concept dont ce système est la référence, que la cartographie le cite ou non (elle cite les concepts principaux, pas un inventaire). Quand plusieurs systèmes réalisent le contexte, le système de référence de l'agrégat est celui que la cartographie désigne. Un second système qui s'en déclare la référence est le défaut des « deux maîtres », que la cartographie signale déjà.
 
-**Plateforme** est une notion déduite, pas déclarée : une plateforme est un système détenu par une équipe `platform` dont les API de visibilité `entreprise` sont consommées par au moins deux autres systèmes. L'endroit où une plateforme sépare ses locataires est une propriété de ses ressources (voir [Ressource](#ressource)).
-
+**Plateforme** est une notion déduite, pas déclarée : une plateforme est un système détenu par une équipe `platform` dont les API de visibilité `entreprise` sont consommées par au moins deux autres systèmes.
 Relations (les quatre premières viennent de la cartographie applicative et du modèle d'architecture) :
 - 0..n « réalise » des contextes bornés
 - 0..n « contient » des conteneurs (aucun pour une boîte noire)
@@ -292,11 +290,10 @@ Relations (les quatre premières viennent de la cartographie applicative et du m
 
 ### Conteneur
 
-Le conteneur au sens de C4, dans un système détaillé : une unité exécutable ou déployable séparément, avec une technologie libre. C'est l'unité que le déploiement place, et sa technologie se résout par son nom dans le catalogue des [technologies](#technologie). (Le mot désigne ici l'unité de C4, pas forcément un conteneur Docker.)
+Le conteneur au sens de C4, dans un système détaillé : une unité exécutable ou déployable séparément, avec une technologie libre. Sa technologie se résout par son nom dans le catalogue des [technologies](#technologie). (Le mot désigne ici l'unité de C4, pas forcément un conteneur Docker.)
 
 Relations ajoutées à la portée entreprise :
 - 0..n « fournit » des API
-- 0..n « déployé sur » des nœuds (un conteneur déployé directement dans un environnement, sans nœud, est dit non placé)
 - 0..1 « utilise » une technologie (par son nom)
 
 ### API
@@ -336,7 +333,6 @@ Relations :
 - 0..1 « persiste » un agrégat (le système de référence ; absent pour un schéma dérivé)
 - 0..n « dérivé de » schémas (via le lignage)
 - 0..n « exposé par » des API
-- 0..n « stocké dans » des ressources
 - 0..1 « a pour intendant » une équipe (via une responsabilité)
 
 ### Lignage
@@ -358,42 +354,6 @@ Relations :
 - 1..1 « depuis » un schéma source
 - 1..1 « vers » un schéma dérivé
 - 0..1 « transporté par » un flux de la cartographie applicative ou une API
-
----
-
-## Paquetage Déploiement
-
-Le modèle de déploiement contient les trois concepts : les environnements, les nœuds qu'ils contiennent, les ressources sur ces nœuds et les conteneurs déployés sur chacun. La vue entreprise n'en redécrit aucun. Elle y lit les faits dont les règles d'entreprise ont besoin : où les choses tournent, où se trouvent physiquement les données et quelles technologies elles utilisent.
-
-### Environnement
-
-Une étape nommée dans laquelle des conteneurs sont déployés (`production`, `préproduction`).
-
-Relations :
-- 0..n « contient » des nœuds
-- 0..n « déploie » des conteneurs placés sur aucun nœud (non placés)
-
-### Nœud
-
-Un endroit où des conteneurs tournent dans un environnement : une région, un cluster, une machine virtuelle, un environnement d'exécution *serverless*. Les nœuds s'imbriquent (un cluster dans une région). Un nœud porte les faits que testent les règles de placement : fournisseur, région, zone.
-
-Relations :
-- 1..1 « appartient à » un environnement
-- 0..1 « imbriqué dans » un nœud parent
-- 0..n « héberge » des conteneurs (avec un nombre de réplicas)
-- 0..n « fournit » des ressources
-
-### Ressource
-
-Une unité d'infrastructure provisionnée sur un nœud et consommée par des conteneurs : une instance de base de données, un *topic*, un *bucket*, un cache, un coffre de secrets. C'est là que vivent physiquement les données, ce qui en fait l'élément contre lequel on vérifie les règles de localisation et de rétention. Un conteneur dont la technologie est une base de données ou un *broker* est l'élément logique ; la ressource est son instance provisionnée dans un environnement.
-
-Une ressource a une **technologie** (le produit provisionné, au même sens libre que pour un conteneur) et une **mutualisation** : `dédiée` à un système, ou `partagée` avec d'autres. La mutualisation est l'endroit où passe la frontière entre les locataires d'une plateforme, et ce que testent les règles d'isolation et de localisation.
-
-Relations :
-- 1..1 « fournie par » un nœud
-- 0..1 « instancie » un conteneur (une base de données ou un *broker*)
-- 0..n « stocke » des schémas
-- 0..1 « utilise » une technologie (par son nom)
 
 ---
 
@@ -563,7 +523,7 @@ Relations :
 Une entrée du catalogue technologique de l'entreprise : un élément logiciel concret disponible pour construire des systèmes (un produit, un *framework*, un service managé, un langage ou un environnement d'exécution), avec une interface et une documentation, et la position de l'entreprise à son sujet. C'est une donnée de référence : les standards technologiques de l'entreprise et la moitié de son [radar technologique](#paquetage-gouvernance). Elle donne aux champs « technologie » libres des autres modèles quelque chose contre quoi être vérifiés.
 
 Une technologie a :
-- **nom** : le produit, écrit comme les modèles l'écrivent (« PostgreSQL », « Kafka »). La technologie d'un conteneur, d'une ressource ou d'un système acheté se résout vers la technologie de même nom quand elle existe. Un nom qui ne se résout vers rien est inconnu du catalogue, ce qu'une règle peut signaler. Le nom est l'identité de la technologie : elle n'a pas d'identifiant stable.
+- **nom** : le produit, écrit comme les modèles l'écrivent (« PostgreSQL », « Kafka »). La technologie d'un conteneur ou d'un système acheté se résout vers la technologie de même nom quand elle existe. Un nom qui ne se résout vers rien est inconnu du catalogue, ce qu'une règle peut signaler. Le nom est l'identité de la technologie : elle n'a pas d'identifiant stable.
 - **nature** : `composant` (un élément logiciel avec un état, qui tourne quelque part et expose une interface (une API, une IHM, une ligne de commande) et un niveau de service : un fournisseur d'identité, une base de données), `bibliothèque` (un élément logiciel intégré au code de son utilisateur, avec une interface de programmation : une bibliothèque de *circuit breaker*) ou `runtime` (un langage ou une plateforme d'exécution avec lesquels les conteneurs sont construits et sur lesquels ils tournent : Java 21, Node.js 22, une distribution Kubernetes). Les langages approuvés sont le plus ancien des standards technologiques, et le champ « technologie » d'un conteneur nomme un langage aussi souvent qu'un produit.
 - **catégorie** : son groupe sur le radar (stockage de données, messagerie, livraison, observabilité…).
 - **anneau** : la position de l'entreprise, `adopt`, `trial`, `assess` ou `hold`.
@@ -577,7 +537,7 @@ Relations :
 - 0..1 « remplacée par » une technologie (la cible de migration, pour une technologie `hold`)
 - 0..n « mise à l'essai par » des initiatives (au moins une pour une technologie `trial`)
 - 0..1 « établie par » une décision (celle qui a fixé son anneau actuel)
-- 0..n « utilisée par » des conteneurs, des ressources et des systèmes achetés (par son nom)
+- 0..n « utilisée par » des conteneurs et des systèmes achetés (par son nom)
 - 0..n « utilisée par » des pratiques
 - 0..1 « a pour propriétaire » une équipe (via une responsabilité ; exactement une pour une technologie `adopt`)
 
@@ -619,7 +579,7 @@ Un plateau est une sélection, pas une copie : il nomme les éléments qui exist
 
 Les deux bouts d'une transformation correspondent aux deux manières de produire des modèles. L'existant est en grande partie **extrait** de ce qui tourne aujourd'hui (rétro-ingénierie du code, observation des systèmes en fonctionnement) ; la cible est **conçue**. Les deux sélectionnent leurs éléments en conséquence. L'existant est le contenu des modèles à une **version** donnée du dépôt qui les contient : l'état contre lequel la dernière extraction a été faite. Un plateau cible ou de transition est une sélection déclarée : il liste ses membres **explicitement**.
 
-Chaque membre porte une **provenance**, `déclaré` (écrit par une personne ou un agent de conception) ou `extrait` (retrouvé dans le code ou dans un système en fonctionnement), et une **date de vérification**, la dernière fois qu'il a été confronté à ce qui tourne. Dans l'existant, les deux se lisent dans les modèles à sa version : ce qu'une extraction a produit est `extrait` et vérifié à la date de l'extraction ; tout le reste est `déclaré`. La dérive devient alors un constat. Un élément de l'existant qui n'a pas été revérifié dans la période fixée par l'entreprise est périmé. Un élément extrait qui contredit un élément déclaré (une dépendance que le code révèle et que la cartographie ignore, un conteneur qui tourne là où aucun nœud ne le place) est signalé, jamais réconcilié en silence.
+Chaque membre porte une **provenance**, `déclaré` (écrit par une personne ou un agent de conception) ou `extrait` (retrouvé dans le code ou dans un système en fonctionnement), et une **date de vérification**, la dernière fois qu'il a été confronté à ce qui tourne. Dans l'existant, les deux se lisent dans les modèles à sa version : ce qu'une extraction a produit est `extrait` et vérifié à la date de l'extraction ; tout le reste est `déclaré`. La dérive devient alors un constat. Un élément de l'existant qui n'a pas été revérifié dans la période fixée par l'entreprise est périmé. Un élément extrait qui contredit un élément déclaré (une dépendance que le code révèle et que la cartographie ignore) est signalé, jamais réconcilié en silence.
 
 Un plateau peut correspondre, par son nom, à une phase de la feuille de route de la cartographie applicative. Les deux répondent à des questions différentes : une phase change **comment** un flux est transporté, un plateau dit **ce qui** existe. Un flux qui n'existe qu'à partir de la deuxième phase est membre du plateau de même nom, et pas de l'existant.
 
@@ -692,7 +652,6 @@ Chacun de ces contrôles est une requête sur le modèle d'entreprise et sur les
 | Un schéma qui persiste un agrégat appartient au système qui réalise le contexte de l'agrégat et en est la référence ; aucun autre système n'en est la référence dans la cartographie | Données, Domaine, Système |
 | La classification se propage le long du lignage : le niveau de sensibilité comme un maximum, le marqueur personnel dès qu'une source le porte | Données |
 | Un lignage entre schémas de deux systèmes différents est expliqué par un flux entre ces systèmes | Données, Système |
-| Chaque schéma `personnel` n'est stocké que dans des ressources de régions autorisées | Données, Déploiement |
 | *Rapport :* le rayon d'impact d'un système, lu à travers les responsabilités (les équipes dont les systèmes tombent avec lui) et prolongé le long des dépendances `dégradée` jusqu'aux systèmes qui perdent du service, avec les dépendances non renseignées rencontrées | Système, Organisation |
 | *Déduction :* les plateformes, c'est-à-dire les systèmes détenus par une équipe `platform` dont les API de visibilité `entreprise` sont consommées par au moins deux autres systèmes | Système, Organisation |
 | Chaque règle précise un principe ; chaque règle `must` a une fonction de fitness, et aucun élément de l'existant ne reste `non évalué` face à elle | Gouvernance |
@@ -731,7 +690,6 @@ Chacun de ces contrôles est une requête sur le modèle d'entreprise et sur les
 | API | contexte borné | les interfaces et canaux du modèle d'architecture ; les consommateurs viennent des dépendances et des flux de la cartographie | la visibilité ; la criticité est portée par la dépendance |
 | Schéma | contexte borné | le modèle de données ; les types échangés du modèle d'architecture | la classification (niveau de sensibilité et marqueur personnel) et la rétention |
 | Lignage | contexte borné | le modèle de données | un flux de la cartographie en est le précédent au niveau des concepts |
-| Environnement, Nœud, Ressource | contexte borné | le modèle de déploiement | rien : la technologie et la mutualisation d'une ressource y sont déjà |
 | Principe, Règle, Fonction de fitness, Pattern, Décision, Dérogation, Technologie, Pratique | entreprise | ce métamodèle | tout |
 | Plateau, Écart, Initiative, Jalon | entreprise | ce métamodèle | tout ; un plateau peut correspondre par son nom à une phase de la feuille de route |
 
@@ -748,7 +706,6 @@ Chacun de ces contrôles est une requête sur le modèle d'entreprise et sur les
 | Application component | Système, Conteneur | les deux niveaux de C4 |
 | Application interface | API | |
 | Data object | Schéma | |
-| Node, System software, Technology service | Nœud, Ressource | |
 | System software | Technologie | partiel : *System software* est un produit déployé, une Technologie une entrée de catalogue avec une nature et un anneau ; une `bibliothèque` est plus proche d'un *artifact* |
 | Plateau, Gap | Plateau, Écart | même sens |
 | Work package | Initiative | |
@@ -757,7 +714,7 @@ Chacun de ces contrôles est une requête sur le modèle d'entreprise et sur les
 | *aucun équivalent* | Fonction de fitness, Décision, Dérogation, Pattern, Pratique | la gouvernance est hors du langage d'ArchiMate ; un pattern y est au mieux un fragment de modèle réutilisable, une pratique au mieux, de loin, un processus métier (elle nomme ce que font les équipes, sans les étapes, acteurs et flux d'un processus) |
 | *aucun équivalent* | Indicateur | ArchiMate ne porte une mesure que comme propriété d'un *goal*, d'un *outcome* ou d'une *assessment* |
 | *aucun équivalent* | Lignage | exprimable seulement par une relation générique *flow* ou *access* |
-| Business process, Driver, Stakeholder, … | *hors périmètre* | |
+| Node, Technology service, Business process, Driver, Stakeholder, … | *hors périmètre* | |
 
 ## Exemple : Lendwell, un prêteur fictif
 
@@ -787,7 +744,7 @@ L'exemple suit la boucle pour laquelle les paquetages sont conçus. Lendwell est
 | ADR-031 « Garder l'appel synchrone vers *ScoringHistorique* jusqu'à son retrait » | `acceptée` le 14/09/2026 ; alternatives : garder l'appel synchrone (aucun travail sur un système appelé à disparaître ; REG-007 violée jusqu'à mi-2027) ou poser un adaptateur événementiel tout de suite (conforme immédiatement ; trois mois de travail jetés au retrait) ; prise par *Décision*, *Plateforme* et *Guilde architecture* consultées ; portée `équipe` ; `double sens` ; accorde DER-004 |
 | DER-004 | exempte de REG-007 l'appel *MoteurDeDécision.ConsultationScore → ScoringHistorique* ; échéance 30/06/2027 ; résorbée par INIT-012, dont le dernier jalon tombe à l'échéance et non après ; mesure compensatoire : la consultation expire après 2 s et envoie la demande en revue manuelle |
 | PRIN-004 « Un changement défaillant atteint peu d'utilisateurs » | justification : la plupart des incidents suivent un changement, et leur coût croît avec le nombre d'utilisateurs touchés d'abord ; implications : les mises en production sont graduelles et surveillées, le retour arrière est automatique |
-| REG-009 « Les mises en production sont progressives » | précise PRIN-004 ; s'applique aux conteneurs déployés en production ; `should` ; délai 90 jours ; risque : une version défectueuse atteint tous les utilisateurs d'un coup |
+| REG-009 « Les mises en production sont progressives » | précise PRIN-004 ; s'applique aux conteneurs ; `should` ; délai 90 jours ; risque : une version défectueuse atteint tous les utilisateurs d'un coup |
 | PRA-003 « Déploiement progressif » | sert PRIN-004, facilite REG-009 ; une version atteint 1 %, puis 10 %, puis tous les utilisateurs, et est annulée automatiquement quand son taux d'erreur franchit un seuil ; utilise Argo Rollouts ; livraison ; `adopt` ; critère : une version défectueuse atteint moins de 5 % des utilisateurs avant d'être annulée |
 
 **Transformation.**
@@ -817,7 +774,7 @@ Le groupe devra décider si l'ontologie est un livrable, à quel niveau de forma
 Points considérés comme réglés dans la proposition d'origine, à confirmer par le groupe :
 
 1. **Capacité et sous-domaine.** Garder les deux : un sous-domaine regroupe des capacités métier feuilles et porte le classement stratégique ; une capacité a une nature, et une capacité `technique` est réalisée par des systèmes, sans sous-domaine.
-2. **Où vivent les concepts de portée contexte borné.** Là où écrivent déjà ceux qui les connaissent : les sous-domaines dans le modèle de domaine, les nœuds et les ressources dans le modèle de déploiement, le lignage dans le modèle de données, la criticité sur les dépendances de la cartographie. Ce métamodèle les référence et n'en héberge aucun.
+2. **Où vivent les concepts de portée contexte borné.** Là où écrivent déjà ceux qui les connaissent : les sous-domaines dans le modèle de domaine, le lignage dans le modèle de données, la criticité sur les dépendances de la cartographie. Ce métamodèle les référence et n'en héberge aucun.
 3. **Un document ou plusieurs.** Plusieurs, un par propriétaire de paquetage (stratégie, organisation, gouvernance, transformation), pour que chacun soit relu et validé par ceux qui en répondent.
 4. **Comment un plateau sélectionne ses éléments.** L'existant par une version du dépôt qui contient les modèles ; un plateau cible ou de transition par une liste explicite de membres.
 5. **Nom de l'objectif.** Garder *objectif*, comme le *goal* d'ArchiMate ; sa mesure est le *key result* d'un OKR, et l'objectif produit s'en distingue par sa portée.

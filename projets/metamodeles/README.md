@@ -15,7 +15,7 @@ Ce groupe veut produire ce métamodèle à partir des [pratiques de la communaut
 
 ## Une première proposition de métamodèle
 
-Pour lancer les discussions, voici un **brouillon** : huit paquetages et trente concepts. Il n'engage pas le groupe, tout est à relire et à discuter. Le texte complet est dans [metamodele-ea.md](metamodele-ea.md).
+Pour lancer les discussions, voici un **brouillon** : sept paquetages et vingt-sept concepts. Il n'engage pas le groupe, tout est à relire et à discuter. Le texte complet est dans [metamodele-ea.md](metamodele-ea.md).
 
 [![Métamodèle d'architecture d'entreprise : brouillon](metamodele-ea.svg)](metamodele-ea.md)
 
@@ -23,7 +23,7 @@ Pour lancer les discussions, voici un **brouillon** : huit paquetages et trente 
 
 <table>
   <tr>
-    <td colspan="4" align="center">
+    <td colspan="3" align="center">
       <b><a href="metamodele-ea.md#paquetage-gouvernance">GOUVERNANCE</a></b> · transverse, contraint chaque élément de chaque paquetage<br>
       <a href="metamodele-ea.md#principe">Principe</a> ·
       <a href="metamodele-ea.md#règle">Règle</a> ·
@@ -62,15 +62,9 @@ Pour lancer les discussions, voici un **brouillon** : huit paquetages et trente 
       <a href="metamodele-ea.md#schéma">Schéma</a><br>
       <a href="metamodele-ea.md#lignage">Lignage</a>
     </td>
-    <td valign="top">
-      <b><a href="metamodele-ea.md#paquetage-déploiement">DÉPLOIEMENT</a></b> · où ça tourne<br>
-      <a href="metamodele-ea.md#environnement">Environnement</a><br>
-      <a href="metamodele-ea.md#nœud">Nœud</a><br>
-      <a href="metamodele-ea.md#ressource">Ressource</a>
-    </td>
   </tr>
   <tr>
-    <td colspan="4" align="center">
+    <td colspan="3" align="center">
       <b><a href="metamodele-ea.md#paquetage-transformation">TRANSFORMATION</a></b> · transverse, fait passer chaque paquetage d'un plateau au suivant<br>
       <a href="metamodele-ea.md#plateau">Plateau</a> ·
       <a href="metamodele-ea.md#écart">Écart</a> ·
