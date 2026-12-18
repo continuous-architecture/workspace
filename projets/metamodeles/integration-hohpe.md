@@ -1,6 +1,8 @@
 # Livre de Hohpe et métamodèle EA : proposition d'intégration
 
-> **Statut : brouillon de travail.** Ce document est une proposition soumise au groupe de travail. Il n'engage ni le groupe ni la communauté : aucune décision n'a été prise sur son contenu, et le [métamodèle](metamodele-ea.md) n'a pas été modifié.
+> **Statut : brouillon de travail.** Ce document est une proposition soumise au groupe de travail. Il n'engage ni le groupe ni la communauté : aucune décision n'a été prise sur son contenu, et le [métamodèle](metamodele-ea.md) n'a pas été modifié au moment de sa rédaction.
+>
+> **Suite donnée.** Une sélection de cette proposition a été reportée dans le brouillon du [métamodèle](metamodele-ea.md) : le concept Vue, les hypothèses et le report d'une décision, le standard d'interface, la règle facilitée par un système, la cadence d'un système, le libre-service, la nature d'un indicateur et la valeur constatée d'un jalon. Le coût de sortie, le coût du délai, la remplaçabilité, le degré de certitude et les trois pistes de priorité 3 restent proposés ici. Ce report est un choix du rédacteur, pas une décision du groupe. Le reste du document décrit le métamodèle tel qu'il était avant, avec vingt-sept concepts et trente-cinq contrôles.
 
 ## Objectif
 

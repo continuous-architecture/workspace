@@ -1,6 +1,8 @@
 # Pratiques de Continuous Architecture et métamodèle EA : proposition d'intégration
 
-> **Statut : brouillon de travail.** Ce document est une proposition soumise au groupe de travail. Il n'engage ni le groupe ni la communauté : aucune décision n'a été prise sur son contenu, et le [métamodèle](metamodele-ea.md) n'a pas été modifié sur le fond.
+> **Statut : brouillon de travail.** Ce document est une proposition soumise au groupe de travail. Il n'engage ni le groupe ni la communauté : aucune décision n'a été prise sur son contenu, et le [métamodèle](metamodele-ea.md) n'a pas été modifié sur le fond au moment de sa rédaction.
+>
+> **Suite donnée.** Une sélection de cette proposition a été reportée dans le brouillon du [métamodèle](metamodele-ea.md) : cinq des neuf concepts (Produit, Version, Enabler, Caractéristique d'architecture, Interaction) et les retouches des concepts Décision, Fonction de fitness, Pratique et Équipe. Segment, Job, Proposition de valeur et Risque restent proposés ici. Ce report est un choix du rédacteur, pas une décision du groupe. Le reste du document décrit le métamodèle tel qu'il était avant, avec vingt-sept concepts et trente-cinq contrôles.
 
 ## Objectif
 
