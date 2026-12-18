@@ -17,9 +17,17 @@ Ce groupe veut produire ce métamodèle à partir des [pratiques de la communaut
 
 Pour lancer les discussions, voici un **brouillon** : huit paquetages et trente-trois concepts. Il n'engage pas le groupe, tout est à relire et à discuter. Le texte complet est dans [metamodele-ea.md](metamodele-ea.md).
 
+**Vue d'ensemble : les modules et leurs dépendances.** Ce premier diagramme regroupe les concepts en quatorze modules, d'après ce dont chacun a besoin. Il se lit de bas en haut. En bas se trouvent les modules autonomes : ils ne nomment aucun autre module. Chaque module placé au-dessus dépend de modules placés plus bas. Une flèche part du module qui dépend et pointe vers celui dont il a besoin. Son libellé cite la relation du métamodèle qui porte la dépendance. La racine Entreprise n'y figure pas : elle relie tous les modules.
+
+Ce découpage est une lecture du brouillon, à discuter comme le reste. Il ne remplace pas les huit paquetages.
+
+[![Métamodèle d'architecture d'entreprise : modules et dépendances (brouillon)](metamodele-ea-modules.svg)](metamodele-ea-modules.svg)
+
+**Version détaillée : les paquetages, les concepts et leurs relations.** Ce second diagramme montre chaque concept dans son paquetage, avec ses relations.
+
 [![Métamodèle d'architecture d'entreprise : brouillon](metamodele-ea.svg)](metamodele-ea.md)
 
-**Naviguer dans le métamodèle.** GitHub affiche le diagramme comme une image, donc ses boîtes ne sont pas cliquables ici. Le tableau ci-dessous reprend la même disposition : chaque nom mène à sa définition. Les liens des boîtes fonctionnent quand on ouvre le fichier [metamodele-ea.svg](metamodele-ea.svg) directement dans un navigateur.
+**Naviguer dans le métamodèle.** GitHub affiche le diagramme détaillé comme une image, donc ses boîtes ne sont pas cliquables ici. Le tableau ci-dessous reprend la même disposition : chaque nom mène à sa définition. Les liens des boîtes fonctionnent quand on ouvre le fichier [metamodele-ea.svg](metamodele-ea.svg) directement dans un navigateur.
 
 <table>
   <tr>
