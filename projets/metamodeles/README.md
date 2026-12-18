@@ -23,7 +23,7 @@ Pour lancer les discussions, voici un **brouillon** : huit paquetages et trente-
 
 <table>
   <tr>
-    <td colspan="4" align="center">
+    <td colspan="3" align="center">
       <b><a href="metamodele-ea.md#paquetage-gouvernance">GOUVERNANCE</a></b> · transverse, contraint chaque élément de chaque paquetage<br>
       <a href="metamodele-ea.md#principe">Principe</a> ·
       <a href="metamodele-ea.md#règle">Règle</a> ·
@@ -54,7 +54,10 @@ Pour lancer les discussions, voici un **brouillon** : huit paquetages et trente-
       <b><a href="metamodele-ea.md#paquetage-domaine">DOMAINE</a></b> · ce que sait le métier<br>
       <a href="metamodele-ea.md#sous-domaine">Sous-domaine</a><br>
       <a href="metamodele-ea.md#contexte-borné">Contexte borné</a><br>
-      <a href="metamodele-ea.md#agrégat">Agrégat</a>
+      <a href="metamodele-ea.md#agrégat">Agrégat</a><br><br>
+      <b><a href="metamodele-ea.md#paquetage-produit">PRODUIT</a></b> · ce qui est livré<br>
+      <a href="metamodele-ea.md#produit">Produit</a><br>
+      <a href="metamodele-ea.md#version">Version</a>
     </td>
     <td valign="top">
       <b><a href="metamodele-ea.md#paquetage-système">SYSTÈME</a></b> · ce qui tourne<br>
@@ -65,14 +68,9 @@ Pour lancer les discussions, voici un **brouillon** : huit paquetages et trente-
       <a href="metamodele-ea.md#schéma">Schéma</a><br>
       <a href="metamodele-ea.md#lignage">Lignage</a>
     </td>
-    <td valign="top">
-      <b><a href="metamodele-ea.md#paquetage-produit">PRODUIT</a></b> · ce qui est livré<br>
-      <a href="metamodele-ea.md#produit">Produit</a><br>
-      <a href="metamodele-ea.md#version">Version</a>
-    </td>
   </tr>
   <tr>
-    <td colspan="4" align="center">
+    <td colspan="3" align="center">
       <b><a href="metamodele-ea.md#paquetage-transformation">TRANSFORMATION</a></b> · transverse, fait passer chaque paquetage d'un plateau au suivant<br>
       <a href="metamodele-ea.md#plateau">Plateau</a> ·
       <a href="metamodele-ea.md#écart">Écart</a> ·

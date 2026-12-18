@@ -218,6 +218,7 @@ Relations :
 - 0..n « suit » des pratiques
 - 0..1 « fait partie de » une équipe parente
 - 0..n « participe à » des interactions
+- 0..n « livre » des produits, comme propriétaire ou comme contributeur (déduit de ses responsabilités)
 
 ### Responsabilité
 
@@ -229,12 +230,14 @@ Un lien à part entière entre **une équipe**, **un élément** et **un rôle**
 | `sponsor` | finance l'élément : paie sa construction et son fonctionnement |
 | `intendant` | répond du sens et de la qualité des données (schémas) ; *data steward* |
 | `exploitant` | fait tourner l'élément en production |
+| `contributeur` | livre une partie de l'élément, sous l'autorité de son propriétaire : l'une des équipes qui livrent un même produit |
 
 Les éléments de gouvernance et de stratégie ont un propriétaire comme les autres. Le propriétaire d'une règle trie ses constats. Celui d'une fonction de fitness la maintient en état de marche et rend ses verdicts fiables. Celui d'un pattern, d'une pratique ou d'une technologie les tient à jour. Celui d'un objectif répond de son atteinte, celui d'un indicateur de ses valeurs. Celui d'une vue la garde utile à son public. Une décision appartient en général à l'équipe qui l'a prise.
 
 Contraintes :
 - Un élément a au plus un `propriétaire`. Deux propriétaires est un constat ; aucun aussi, pour les types d'éléments qu'une règle déclare devoir être détenus.
 - Un contexte borné doit avoir exactement un propriétaire, et une équipe devrait en détenir peu. Un contexte partagé entre plusieurs équipes perd son langage unique ; une équipe dispersée sur de nombreux contextes dépasse sa charge cognitive.
+- Un produit a exactement un propriétaire, même quand plusieurs équipes le livrent. Les autres sont `contributeur`. Deux propriétaires laisseraient ses priorités sans arbitre.
 - Chaque règle et chaque fonction de fitness doit avoir exactement un propriétaire : l'équipe qui trie ses constats. Une règle `must` sans propriétaire bloque des changements sans personne vers qui faire appel ; une règle `should` sans propriétaire produit des rapports que personne ne lit.
 - Chaque pratique, et chaque technologie sur l'anneau `adopt`, doit avoir exactement un propriétaire : l'équipe qui tient l'entrée à jour, répond aux équipes qui s'appuient dessus et propose de la changer d'anneau. Un choix par défaut que personne ne détient est un choix que personne ne met à jour.
 
@@ -270,7 +273,11 @@ Le produit est l'échelle à laquelle travaillent la plupart des pratiques d'arc
 
 Ce qu'une équipe conçoit, livre et fait vivre pour ses utilisateurs : un bien ou un service. Un produit a une **vision** : en une phrase, pour qui il existe et quel problème il résout.
 
-Un produit se distingue d'un système. Le produit est ce que l'utilisateur reçoit ; le système est ce qui tourne pour le lui fournir. Un produit peut être réalisé par plusieurs systèmes, et un système servir plusieurs produits.
+Un produit se distingue d'un système. Le produit est ce que l'utilisateur reçoit ; le système est ce qui tourne pour le lui fournir. Un produit peut être réalisé par plusieurs systèmes, et un système servir plusieurs produits. Les systèmes qui « réalisent » un produit sont ceux que l'on construit et fait évoluer pour lui. Une plateforme qu'il consomme n'en fait pas partie : elle se voit par une dépendance entre systèmes.
+
+Un produit est **livré par** une ou plusieurs équipes. L'une d'elles en est le `propriétaire` : elle répond du produit, de sa vision et de ses priorités. Les autres sont `contributeur`. Quand plusieurs équipes livrent un produit, le propriétaire est l'une d'elles ou leur équipe parente.
+
+**Cohérence avec les systèmes.** Les équipes d'un produit et les propriétaires de ses systèmes doivent se recouper, dans les deux sens. Chaque système qui réalise le produit est détenu par une équipe qui le livre, ou par une équipe qui fait partie de l'une d'elles. Chaque équipe `contributeur` détient au moins un système qui réalise le produit. Un système détenu par une équipe étrangère au produit signale l'un de deux cas. Soit cette équipe manque parmi les contributeurs. Soit le système est un service que le produit consomme : il se déclare alors par une dépendance et une [interaction](#interaction) `x-as-a-service`, et sort de « réalisé par ».
 
 Le **cadre technologique** d'un produit est la sélection qu'il fait dans le radar de l'entreprise : les technologies et les pratiques qu'il retient. Une entrée retenue hors de l'anneau `adopt` doit s'expliquer : une décision l'établit, un enabler ou une initiative la met à l'essai, ou une dérogation la couvre.
 
@@ -283,6 +290,8 @@ Relations :
 - 0..n « a » des enablers
 - 0..n « spécifie » des initiatives
 - 1..1 « a pour propriétaire » une équipe (via une responsabilité)
+- 0..n « a pour contributeur » des équipes (via des responsabilités de rôle `contributeur`)
+- 1..n « livré par » des équipes (déduit : son propriétaire et ses contributeurs)
 
 ### Version
 
@@ -893,6 +902,8 @@ Chacun de ces contrôles est une requête sur le modèle d'entreprise et sur les
 | Deux équipes dont les systèmes dépendent l'un de l'autre ont une interaction déclarée | Organisation, Système |
 | Une équipe qui suit une pratique détient des éléments du type que cette pratique produit, créés ou revus dans la période fixée par l'entreprise | Organisation, Gouvernance |
 | Chaque produit est réalisé par au moins un système du plateau cible | Produit, Système, Transformation |
+| Chaque système qui réalise un produit est détenu par une équipe qui livre ce produit, ou par une équipe qui fait partie de l'une d'elles | Produit, Système, Organisation |
+| Chaque équipe `contributeur` d'un produit détient au moins un système qui le réalise (`should`) | Produit, Système, Organisation |
 | Chaque caractéristique priorisée par un produit est protégée par au moins une fonction de fitness qui porte sur ses éléments | Produit, Gouvernance |
 | Chaque technologie ou pratique retenue par un produit hors de l'anneau `adopt` est établie par une décision, mise à l'essai ou couverte par une dérogation | Produit, Gouvernance |
 | Chaque schéma a un système de référence : un agrégat, ou un lignage qui y mène | Données, Domaine |
@@ -1004,13 +1015,13 @@ L'exemple suit la boucle pour laquelle les paquetages sont conçus. Lendwell est
 | Capacité technique « Transporter des messages entre systèmes » | réalisée par le système *BusÉvénements* ; remplie par les technologies Kafka et IBM MQ |
 | Chaîne de valeur « Prêter à un particulier » | déclencheur : un particulier demande un crédit ; résultat : le crédit est versé ; étapes : Vérifier l'identité → Instruire un crédit → Décaisser un crédit |
 
-**Organisation.** L'équipe *Décision* (`stream-aligned`) est propriétaire du produit *CréditEnLigne*, du contexte *DécisionCrédit*, du système *MoteurDeDécision*, de l'indicateur *DélaiDeDécision*, de l'objectif et de la fonction de fitness « décision-en-dix-minutes » ; elle est intendante du schéma *DécisionCrédit* et suit la pratique PRA-003. L'équipe *Plateforme* (`platform`) détient *HubNotifications* et *BusÉvénements*, le pattern PAT-003, la pratique PRA-003 et les technologies `adopt` Kafka, CloudEvents et Argo Rollouts. L'équipe *Guilde architecture* (`enabling`) détient PRIN-002, PRIN-004, REG-007, REG-009, la caractéristique « Temps de réponse » et la fonction de fitness « synchrone-entre-contextes ». Une interaction `x-as-a-service` relie *Décision* et *Plateforme* ; elle porte sur *HubNotifications*.
+**Organisation.** L'équipe *Décision* (`stream-aligned`) est propriétaire du produit *CréditEnLigne*, du contexte *DécisionCrédit*, du système *MoteurDeDécision*, de l'indicateur *DélaiDeDécision*, de l'objectif et de la fonction de fitness « décision-en-dix-minutes » ; elle est intendante du schéma *DécisionCrédit* et suit la pratique PRA-003. L'équipe *Plateforme* (`platform`) détient *HubNotifications* et *BusÉvénements*, le pattern PAT-003, la pratique PRA-003 et les technologies `adopt` Kafka, CloudEvents et Argo Rollouts. L'équipe *Guilde architecture* (`enabling`) détient PRIN-002, PRIN-004, REG-007, REG-009, la caractéristique « Temps de réponse » et la fonction de fitness « synchrone-entre-contextes ». L'équipe *Parcours* (`stream-aligned`) détient le contexte *DemandeCrédit* et le système *PortailEmprunteur* ; elle est `contributeur` du produit *CréditEnLigne*. Une interaction `x-as-a-service` relie *Décision* et *Plateforme* ; elle porte sur *HubNotifications*.
 
 **Produit.**
 
 | Élément | Contenu |
 |---|---|
-| Produit *CréditEnLigne* | vision : « un crédit à la consommation demandé et décidé en une visite » ; réalisé par *MoteurDeDécision* ; contribue à l'objectif ; priorise la caractéristique « Temps de réponse » ; retient Kafka (`adopt`) |
+| Produit *CréditEnLigne* | vision : « un crédit à la consommation demandé et décidé en une visite » ; livré par *Décision* (`propriétaire`) et *Parcours* (`contributeur`) ; réalisé par *MoteurDeDécision* et *PortailEmprunteur*, chacun détenu par l'une de ces deux équipes ; *HubNotifications* n'en fait pas partie, le produit le consomme ; contribue à l'objectif ; priorise la caractéristique « Temps de réponse » ; retient Kafka (`adopt`) |
 | Version *2027.1* | `release`, premier trimestre 2027 ; livre le jalon « Règles de scoring migrées » ; contient les deux enablers décrits plus bas |
 
 **Systèmes.**
@@ -1018,6 +1029,7 @@ L'exemple suit la boucle pour laquelle les paquetages sont conçus. Lendwell est
 | Élément | Contenu |
 |---|---|
 | Système *MoteurDeDécision* | disposition `investir` ; cadence : chaque semaine |
+| Système *PortailEmprunteur* | disposition `investir` ; cadence : chaque semaine |
 | Système *HubNotifications* | disposition `réutiliser` ; son API de visibilité `entreprise` est en `libre-service` |
 | Système *BusÉvénements* | disposition `réutiliser` |
 | Système *ScoringHistorique* | disposition `retirer`, donc aucune nouvelle dépendance vers lui ; cadence : chaque semestre ; *legacy* par déduction : il utilise IBM MQ (`hold`) et le contexte qu'il réalise reste dans la cible |
@@ -1093,4 +1105,5 @@ Questions encore ouvertes :
 11. **Lien avec les pratiques de la communauté.** Quels concepts manquent pour décrire les [pratiques de Continuous Architecture](https://github.com/continuous-architecture/toolkit/tree/main/content/french/practices), et lesquels sont en trop ? Une première lecture des fiches est proposée dans [integration-pratiques.md](integration-pratiques.md) ; une partie en est reportée ici. (À confirmer par le groupe.)
 12. **Vocabulaire.** Faut-il garder certains termes anglais consacrés (*bounded context*, *fitness function*, *pattern*, anneaux du radar, types d'équipes de Team Topologies) ou tout traduire ?
 13. **Les ajouts issus des trois lectures.** Six concepts (Produit, Version, Enabler, Caractéristique d'architecture, Interaction, Vue) et des retouches ont été reportés ici sans décision du groupe. Chacun reste à confirmer ou à retirer. Les questions qu'ils posent sont listées dans les trois propositions : [pratiques](integration-pratiques.md#questions-pour-le-groupe), [Kotusev](integration-kotusev.md#questions-pour-le-groupe) et [Hohpe](integration-hohpe.md#questions-pour-le-groupe). Ce qui n'a pas été repris y reste proposé : Segment, Job, Proposition de valeur et Risque, entre autres.
-14. **Le nombre de contrôles.** Les ajouts portent la liste de trente-cinq à soixante contrôles candidats. Kotusev et Hohpe mettent tous deux en garde contre une gouvernance trop lourde. Lesquels forment le minimum utile ?
+14. **Le nombre de contrôles.** Les ajouts portent la liste de trente-cinq à soixante-deux contrôles candidats. Kotusev et Hohpe mettent tous deux en garde contre une gouvernance trop lourde. Lesquels forment le minimum utile ?
+15. **Un produit, un propriétaire ?** Un produit livré par plusieurs équipes garde ici un seul `propriétaire`, et les autres équipes sont `contributeur`. La cohérence avec les systèmes passe par la propriété : les propriétaires des systèmes qui réalisent le produit sont les équipes qui le livrent. L'alternative est d'admettre plusieurs propriétaires pour un produit, au prix d'une exception à la règle « un élément a au plus un propriétaire ».
